@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://allan-maina.pages.dev/sitemap.xml

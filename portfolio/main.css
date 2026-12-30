@@ -75,3 +75,6 @@ button:hover{border-color:var(--mint)}
 .job details p{margin:18px 0}
 .job code{font-size:.92em;color:#d9ddff;white-space:normal}
 .job>div{min-width:0}
+
+.shot img{height:auto}
+#about p a{color:var(--mint);text-decoration:underline;text-underline-offset:3px}

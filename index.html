@@ -3,8 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eric Allan Maina — Backend &amp; Cloud Engineer</title>
-<meta name="description" content="Eric Allan Maina, Nairobi-based software engineer. Telecom messaging, Java and Python services, Docker, Kubernetes on AWS, and games built in Godot.">
+<title>Eric Allan Maina | Software Engineer in Nairobi, Kenya</title>
+<meta name="description" content="Explore Eric Allan Maina’s work as a software engineer in Nairobi, Kenya, from messaging systems processing 5M+ messages a day to Android apps built with Flutter.">
+<link rel="canonical" href="https://allan-maina.pages.dev/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Eric Allan Maina | Software Engineer in Nairobi, Kenya">
+<meta property="og:description" content="Explore Eric Allan Maina’s work as a software engineer in Nairobi, Kenya, from messaging systems processing 5M+ messages a day to Android apps built with Flutter.">
+<meta property="og:url" content="https://allan-maina.pages.dev/">
+<meta property="og:image" content="https://allan-maina.pages.dev/portfolio/mark.png">
+<meta property="og:image:alt" content="softMaina logo">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://allan-maina.pages.dev/",
+  "name": "Eric Allan Maina | Software Engineer in Nairobi, Kenya",
+  "description": "Explore Eric Allan Maina’s work as a software engineer in Nairobi, Kenya, from messaging systems processing 5M+ messages a day to Android apps built with Flutter.",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://allan-maina.pages.dev/#eric-allan-maina",
+    "name": "Eric Allan Maina",
+    "alternateName": "softMaina",
+    "url": "https://allan-maina.pages.dev/",
+    "jobTitle": "Software Engineer",
+    "homeLocation": {
+      "@type": "City",
+      "name": "Nairobi",
+      "containedInPlace": {
+        "@type": "Country",
+        "name": "Kenya"
+      }
+    },
+    "knowsAbout": [
+      "Backend development",
+      "Android development",
+      "Distributed messaging",
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "AWS",
+      "Kubernetes",
+      "Flutter"
+    ],
+    "sameAs": [
+      "https://github.com/softMaina",
+      "https://www.linkedin.com/in/eric-maina-a86a36232/"
+    ]
+  }
+}
+</script>
 <link rel="icon" href="portfolio/mark.png">
 <link rel="stylesheet" href="portfolio/main.css">
 </head>
@@ -15,8 +62,8 @@
 </header>
 <main id="home">
 <section class="hero">
-<div><small>Backend &amp; cloud engineering</small><h1>Eric Allan<br>Maina<span>.</span></h1>
-<p>I build telecom messaging systems in Nairobi. I design APIs in Java, PHP and Python, package services with Docker and deploy them to Kubernetes on AWS.</p>
+<div><small>Software engineer in Nairobi, Kenya</small><h1>Eric Allan<br>Maina<span>.</span></h1>
+<p>I build messaging systems for Safaricom. At Viusasa, I helped design a platform that processed over five million messages a day. I also build Android apps and games.</p>
 <div class="actions"><a class="cta" href="#work">See my work <b>↓</b></a><a href="#games">Browse games ↗</a></div></div>
 <figure>
 <svg viewBox="0 0 510 390" role="img" aria-label="Illustration of the Nairobi skyline at sunset">
@@ -39,7 +86,7 @@
 </figure></section>
 <section id="work" aria-label="Engineering experience">
 <div class="stats"><div><strong>5M+</strong>messages processed daily at Viusasa</div><div><strong>8+</strong>microservices deployed on AWS</div><div><strong>40%</strong>reduction in deployment time at Safaricom</div></div>
-<small>Experience</small>
+<small>Experience</small><h2>Backend and cloud engineering</h2>
 <div class="job"><div><h3>Safaricom PLC</h3><aside>Jul 2024 – Present</aside></div><div><b>Full-Stack Engineer</b><p>I design Java and Spring Boot microservices for Safaricom’s messaging platforms. A key part of that work is deciding what an API can promise when it accepts a request and how the calling system learns whether delivery succeeded.</p>
 <p>I use Jenkins for continuous delivery, Docker to package services and Kubernetes to roll them out on AWS. Across 8+ microservices, I cut deployment time by 40%.</p>
 <p>I also connect Spring Boot APIs to React and TypeScript dashboards so product teams can manage telecom services. I secure those connections with SSL, VPNs and firewall rules.</p>
@@ -61,7 +108,7 @@
 <section id="architecture"><small>System design · Personal project</small>
 <article><div class="copy"><h2>WerkParts</h2><p>What happens when two drivers want the last oil filter? WerkParts reserves stock for 15 minutes and uses idempotent checkout so a retry won’t create a second order.</p>
 <aside>Flask · PostgreSQL · Spring Boot · Next.js</aside><a href="https://github.com/softMaina/werkparts">View project ↗</a></div>
-<a class="shot" href="https://github.com/softMaina/werkparts"><img src="portfolio/store.jpg" alt="WerkParts storefront showing the BMW parts search and catalog"></a></article>
+<a class="shot" href="https://github.com/softMaina/werkparts"><img loading="lazy" width="1440" height="1000" src="portfolio/store.jpg" alt="WerkParts storefront showing the BMW parts search and catalog"></a></article>
 <div class="design">
 <h3>How a reservation moves through WerkParts</h3>
 <ol><li><b>One browser session</b><p>Next.js forwards account requests to the React dashboard and API requests to Flask. The cart and checkout share a single origin.</p></li>
@@ -74,19 +121,21 @@
 <div class="filters" aria-label="Filter projects" role="group">
 <button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="game">Games</button><button aria-pressed="false" data-filter="learn">Learning</button><button aria-pressed="false" data-filter="lab">Simulations</button></div>
 <div class="gallery">
-<article data-kind="game"><div class="cover maasai"><img loading="lazy" src="portfolio/maasai.png" alt="The Lost Calf title screen at sunset"></div><div class="desc"><h3>Maasai Legend</h3><p>Guide Lemayan across the savannah to find a missing calf. On the return trip, protect it from hyenas and face a lion.</p><aside>Godot · 2D adventure</aside></div></article>
-<article data-kind="game"><div class="cover runner"><img loading="lazy" src="portfolio/runner.png" alt="Traffic on Thika Road in Pangani"></div><div class="desc"><h3>Mwizi</h3><p>Run through three gaps between four lanes of traffic. A flashing indicator gives you a moment to dodge a matatu.</p><aside>Godot · Android</aside><a href="https://github.com/softMaina/mwizi/blob/HEAD/docs/traffic.md">Traffic model ↗</a></div></article>
-<article data-kind="game"><div class="cover paint"><img loading="lazy" src="portfolio/paint.png" alt="Glossy swirls of paint in a mixing bowl"></div><div class="desc"><h3>Pigment</h3><p>Mix seven materials and collect new shades. GPU shaders track color and thickness separately so brushstrokes catch the light.</p><aside>Godot · Shaders</aside><a href="https://github.com/softMaina/Pigment">Paint engine ↗</a></div></article>
-<article data-kind="learn"><div class="cover garage"><img loading="lazy" src="portfolio/garage.png" alt="A soapy pink car in the wash bay"></div><div class="desc"><h3>Splash Garage</h3><p>Wash nine vehicles with a hose, soap and a cloth. Bubbles expand the next wipe, and a gentle pulse points out missed spots.</p><aside>Godot · Offline play</aside></div></article>
-<article data-kind="learn"><div class="cover meadow"><img loading="lazy" src="portfolio/meadow.png" alt="Matching colored shapes to their outlines"></div><div class="desc"><h3>Pocket Meadow</h3><p>Explore 48 offline activity boards for counting, phonics, patterns and tracing. Spoken prompts and visual hints support early readers.</p><aside>Godot · Early learning</aside></div></article>
+<article data-kind="game"><div class="cover maasai"><img loading="lazy" src="portfolio/maasai.png" width="1152" height="648" alt="The Lost Calf title screen at sunset"></div><div class="desc"><h3>Maasai Legend</h3><p>Guide Lemayan across the savannah to find a missing calf. On the return trip, protect it from hyenas and face a lion.</p><aside>Godot · 2D adventure</aside></div></article>
+<article data-kind="game"><div class="cover runner"><img loading="lazy" src="portfolio/runner.png" width="405" height="720" alt="Traffic on Thika Road in Pangani"></div><div class="desc"><h3>Mwizi</h3><p>Run through three gaps between four lanes of traffic. A flashing indicator gives you a moment to dodge a matatu.</p><aside>Godot · Android</aside><a href="https://github.com/softMaina/mwizi/blob/HEAD/docs/traffic.md">Traffic model ↗</a></div></article>
+<article data-kind="game"><div class="cover paint"><img loading="lazy" src="portfolio/paint.png" width="720" height="1280" alt="Glossy swirls of paint in a mixing bowl"></div><div class="desc"><h3>Pigment</h3><p>Mix seven materials and collect new shades. GPU shaders track color and thickness separately so brushstrokes catch the light.</p><aside>Godot · Shaders</aside><a href="https://github.com/softMaina/Pigment">Paint engine ↗</a></div></article>
+<article data-kind="learn"><div class="cover garage"><img loading="lazy" src="portfolio/garage.png" width="1200" height="675" alt="A soapy pink car in the wash bay"></div><div class="desc"><h3>Splash Garage</h3><p>Wash nine vehicles with a hose, soap and a cloth. Bubbles expand the next wipe, and a gentle pulse points out missed spots.</p><aside>Godot · Offline play</aside></div></article>
+<article data-kind="learn"><div class="cover meadow"><img loading="lazy" src="portfolio/meadow.png" width="1920" height="1080" alt="Matching colored shapes to their outlines"></div><div class="desc"><h3>Pocket Meadow</h3><p>Explore 48 offline activity boards for counting, phonics, patterns and tracing. Spoken prompts and visual hints support early readers.</p><aside>Godot · Early learning</aside></div></article>
 <article data-kind="game"><div class="cover typeart"><strong aria-hidden="true">CYBER<br>KRAFT</strong></div><div class="desc"><h3>Cyberkraft</h3></div></article>
-<article data-kind="lab"><div class="cover flight"><img loading="lazy" src="portfolio/flight.png" alt="Night Flight virtual flight simulator"></div><div class="desc"><h3>Night Flight</h3><p>Compare two automatic stopping points against the same series of flights, using virtual balances and a preset loss limit.</p><aside>Probability · Virtual credits</aside></div></article>
-<article data-kind="lab"><div class="cover match"><img loading="lazy" src="portfolio/match.png" alt="Simulated fixtures and probability controls"></div><div class="desc"><h3>MatchLab</h3><p>Generate fictional football results from a Poisson model and compare single predictions with combined picks.</p><aside>Statistics · Virtual credits</aside></div></article>
-<article data-kind="lab"><div class="cover drop"><img loading="lazy" src="portfolio/drop.png" alt="Ball paths through a triangular peg board"></div><div class="desc"><h3>DropLab</h3><p>Watch a ball bounce left or right at each peg. Compare the outcomes of 1,000 simulated drops with the binomial distribution.</p><aside>Statistics · Virtual credits</aside></div></article>
+<article data-kind="lab"><div class="cover flight"><img loading="lazy" src="portfolio/flight.png" width="1280" height="850" alt="Night Flight virtual flight simulator"></div><div class="desc"><h3>Night Flight</h3><p>Compare two automatic stopping points against the same series of flights, using virtual balances and a preset loss limit.</p><aside>Probability · Virtual credits</aside></div></article>
+<article data-kind="lab"><div class="cover match"><img loading="lazy" src="portfolio/match.png" width="1280" height="983" alt="Simulated fixtures and probability controls"></div><div class="desc"><h3>MatchLab</h3><p>Generate fictional football results from a Poisson model and compare single predictions with combined picks.</p><aside>Statistics · Virtual credits</aside></div></article>
+<article data-kind="lab"><div class="cover drop"><img loading="lazy" src="portfolio/drop.png" width="1280" height="1401" alt="Ball paths through a triangular peg board"></div><div class="desc"><h3>DropLab</h3><p>Watch a ball bounce left or right at each peg. Compare the outcomes of 1,000 simulated drops with the binomial distribution.</p><aside>Statistics · Virtual credits</aside></div></article>
 <article class="prototype" data-kind="lab"><div class="desc"><aside>JavaScript · Animation prototype</aside><h3>Three-reel simulator</h3><p>Three strips of symbols stop in sequence. Random stopping points, staggered delays and a small overshoot give each reel a sense of weight.</p></div></article>
 </div></section>
-<section id="about"><small>About me</small><h2>Engineering in Nairobi.</h2>
-<p>I’m Eric Allan Maina, a full-stack engineer with over five years in telecommunications, media and business software. I like designing for the moment a user tries again, whether that means retrying a payment or replaying a level.</p>
+<section id="about"><small>About me</small><h2>Building software in Kenya.</h2>
+<p>I’m Eric Allan Maina, a full-stack software engineer based in Nairobi, Kenya. I’ve spent over five years building software for telecom, media and business teams. As a backend developer, I design REST APIs in Java, PHP and Python and deploy microservices to Kubernetes on AWS.</p>
+<p>My work as an Android developer spans <a href="https://github.com/softMaina/foodwings">FoodWings</a>, a mobile app built with Flutter and Dart, and <a href="https://github.com/softMaina/mwizi">Mwizi</a>, a Godot game inspired by traffic on Nairobi’s Thika Road.</p>
+<p>Find me on <a rel="me" href="https://www.linkedin.com/in/eric-maina-a86a36232/">LinkedIn</a> or explore my <a rel="me" href="https://github.com/softMaina">GitHub projects</a>.</p>
 <div class="job"><h3>Technical focus</h3><div><b>Architecture</b><p>Queue-based messaging, fault tolerance, REST APIs, transactional workflows and third-party integrations.</p><b>Cloud and delivery</b><p>Docker, Kubernetes, AWS, Jenkins, CI/CD, Linux, load balancing and DNS.</p><b>Application development</b><p>Java, Spring Boot, PHP, Laravel, Python, Django, Flask, React, Next.js and TypeScript.</p><b>Data</b><p>PostgreSQL, relational modeling, SQL, query plans, indexing, Oracle, MySQL and MongoDB.</p></div></div>
 <div class="job"><h3>Education</h3><div><b>BSc in Information Technology</b><p>Dedan Kimathi University of Technology</p><b>Selected Oracle certifications</b><p>Oracle AI Vector Search Professional (2025)<br>Oracle Cloud Infrastructure Generative AI Professional (2025)<br>Oracle Cloud Infrastructure Foundations Associate (2023)</p></div></div></section>
 </main>
