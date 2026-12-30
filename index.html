@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Allan Maina — Software Engineer in Nairobi</title>
-<meta name="description" content="Allan Maina builds transactional web applications, APIs and mobile games in Nairobi, Kenya. Explore WerkParts, Pigment and Mwizi.">
+<title>Eric Allan Maina — Backend &amp; Cloud Engineer</title>
+<meta name="description" content="Eric Allan Maina, Nairobi-based software engineer. Telecom messaging, Java and Python services, Docker, Kubernetes on AWS, and games built in Godot.">
 <link rel="icon" href="portfolio/mark.png">
 <link rel="stylesheet" href="portfolio/main.css">
 </head>
 <body>
 <header>
 <nav aria-label="Main"><a class="brand" href="#home"><img src="portfolio/mark.png" width="45" height="45" alt="">softMaina</a>
-<a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/softMaina">GitHub ↗</a></nav>
+<a href="#work">Work</a><a href="#games">Games</a><a href="#about">About</a><a href="https://github.com/softMaina">GitHub ↗</a></nav>
 </header>
 <main id="home">
 <section class="hero">
-<div><small>Software engineer</small><h1>Allan Maina<span>.</span></h1>
-<p>I build APIs and web applications in Nairobi, Kenya. I also make games about the city I call home.</p>
-<a class="cta" href="#work">Explore my work <b>↓</b></a></div>
+<div><small>Backend &amp; cloud engineering</small><h1>Eric Allan<br>Maina<span>.</span></h1>
+<p>I build telecom messaging systems in Nairobi. I design Java and Python APIs, package services with Docker and deploy them to Kubernetes on AWS.</p>
+<div class="actions"><a class="cta" href="#work">See my work <b>↓</b></a><a href="#games">Browse games ↗</a></div></div>
 <figure>
 <svg viewBox="0 0 510 390" role="img" aria-label="Illustration of the Nairobi skyline at sunset">
 <defs>
@@ -37,22 +37,52 @@
 </svg>
 <figcaption>Nairobi, KE <time id="clock">UTC +03</time></figcaption>
 </figure></section>
-<section id="work"><small>Selected work</small>
+<section id="work" aria-label="Engineering experience">
+<div class="stats"><div><strong>5M+</strong>messages per day at Viusasa</div><div><strong>8+</strong>microservices deployed on AWS</div><div><strong>40%</strong>reduction in deployment time at Safaricom</div></div>
+<small>Experience</small>
+<div class="job"><div><h3>Safaricom PLC</h3><aside>Jul 2024 – Present</aside></div><div><b>Full-Stack Engineer</b><p>I design Java messaging services for telecom products. I packaged and deployed 8+ microservices with Docker and Kubernetes on AWS, cutting deployment time by 40%.</p><p>I connect Spring Boot APIs to React and TypeScript dashboards for product teams and implement SSL, VPN and firewall controls.</p></div></div>
+<div class="job"><div><h3>Viusasa</h3><aside>Royal Media Services<br>Jan 2023 – Jul 2024</aside></div><div><b>Full-Stack Developer · Consultant</b><p>I used Flask and React to build a messaging platform that delivered over five million messages a day. I also integrated real-time content APIs into a Next.js streaming dashboard and helped shape the system architecture with the product team.</p></div></div>
+<div class="job"><div><h3>Opnet Ltd</h3><aside>Jan 2021 – Jan 2023</aside></div><div><b>Full-Stack Developer</b><p>I built a document management system with Django and React that improved workflow efficiency by 50%, and developed REST APIs for third-party integrations.</p></div></div>
+</section>
+<section id="architecture"><small>System design · Personal project</small>
 <article><div class="copy"><h2>WerkParts</h2><p>What happens when two drivers want the last oil filter? WerkParts reserves stock for 15 minutes and uses idempotent checkout so a retry won’t create a second order.</p>
 <aside>Flask · PostgreSQL · Spring Boot · Next.js</aside><a href="https://github.com/softMaina/werkparts">View project ↗</a></div>
 <a class="shot" href="https://github.com/softMaina/werkparts"><img src="portfolio/store.jpg" alt="WerkParts storefront showing the BMW parts search and catalog"></a></article>
-<div class="pair">
-<article><a class="shot" href="https://github.com/softMaina/Pigment"><img src="portfolio/paint.png" loading="lazy" alt="Red, yellow and blue paint swirling together in Pigment"></a>
-<div class="copy"><h2>Pigment</h2><p>A paint studio for touchscreens. Two GPU buffers track pigment and thickness so each stroke leaves ridges that catch the light.</p><aside>Godot 4 · GDScript · Shaders</aside><a href="https://github.com/softMaina/Pigment">Explore the paint engine ↗</a></div></article>
-<article><a class="shot" href="https://github.com/softMaina/mwizi"><img src="portfolio/runner.png" loading="lazy" alt="Running through traffic on Thika Road in Mwizi"></a>
-<div class="copy"><h2>Mwizi</h2><p>Four lanes of traffic leave three gaps to run through. This 3D Android game compresses the trip from Pangani to Thika into a 600-metre loop.</p><aside>Godot 4 · Android · GDScript</aside><a href="https://github.com/softMaina/mwizi/blob/HEAD/docs/traffic.md">Read about the traffic model ↗</a></div></article>
+<div class="design">
+<h3>How a reservation moves through WerkParts</h3>
+<ol><li><b>One browser session</b><p>Next.js forwards account requests to the React dashboard and API requests to Flask. The cart and checkout share a single origin.</p></li>
+<li><b>One stock decision</b><p>The API reserves inventory in a database transaction. A retry uses the same checkout key so it won’t place a duplicate order.</p></li>
+<li><b>Events after commit</b><p>An outbox holds events for a separate worker to publish to Kafka. The checkout request can finish without waiting for the broker.</p></li></ol>
+<details><summary>Containers and integration tests</summary><p>Each frontend has its own Docker image. Docker Compose brings the services together locally, with optional profiles for events and monitoring. I tested the checkout flow against PostgreSQL and a Java payment simulator.</p></details></div>
+</section>
+<section id="games"><small>Game development</small><h2>Games &amp; simulations</h2>
+<p>From a lost calf on the savannah to the traffic on Thika Road, these are my experiments with movement, touch and probability.</p>
+<div class="filters" aria-label="Filter projects" role="group">
+<button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="game">Games</button><button aria-pressed="false" data-filter="learn">Learning</button><button aria-pressed="false" data-filter="lab">Simulations</button></div>
+<div class="gallery">
+<article data-kind="game"><div class="cover maasai"><img loading="lazy" src="portfolio/maasai.png" alt="The Lost Calf title screen at sunset"></div><div class="desc"><h3>Maasai Legend</h3><p>Guide Lemayan across the savannah to find a missing calf. On the return trip, protect it from hyenas and face a lion.</p><aside>Godot · 2D adventure</aside></div></article>
+<article data-kind="game"><div class="cover runner"><img loading="lazy" src="portfolio/runner.png" alt="Traffic on Thika Road in Pangani"></div><div class="desc"><h3>Mwizi</h3><p>Run through three gaps between four lanes of traffic. A flashing indicator gives you a moment to dodge a matatu.</p><aside>Godot · Android</aside><a href="https://github.com/softMaina/mwizi/blob/HEAD/docs/traffic.md">Traffic model ↗</a></div></article>
+<article data-kind="game"><div class="cover paint"><img loading="lazy" src="portfolio/paint.png" alt="Glossy swirls of paint in a mixing bowl"></div><div class="desc"><h3>Pigment</h3><p>Mix seven materials and collect new shades. GPU shaders track color and thickness separately so brushstrokes catch the light.</p><aside>Godot · Shaders</aside><a href="https://github.com/softMaina/Pigment">Paint engine ↗</a></div></article>
+<article data-kind="learn"><div class="cover garage"><img loading="lazy" src="portfolio/garage.png" alt="A soapy pink car in the wash bay"></div><div class="desc"><h3>Splash Garage</h3><p>Wash nine vehicles with a hose, soap and a cloth. Bubbles expand the next wipe, and a gentle pulse points out missed spots.</p><aside>Godot · Offline play</aside></div></article>
+<article data-kind="learn"><div class="cover meadow"><img loading="lazy" src="portfolio/meadow.png" alt="Matching colored shapes to their outlines"></div><div class="desc"><h3>Pocket Meadow</h3><p>Explore 48 offline activity boards for counting, phonics, patterns and tracing. Spoken prompts and visual hints support early readers.</p><aside>Godot · Early learning</aside></div></article>
+<article data-kind="game"><div class="cover typeart"><strong aria-hidden="true">CYBER<br>KRAFT</strong></div><div class="desc"><h3>Cyberkraft</h3></div></article>
+<article data-kind="lab"><div class="cover flight"><img loading="lazy" src="portfolio/flight.png" alt="Night Flight virtual flight simulator"></div><div class="desc"><h3>Night Flight</h3><p>Compare two automatic stopping points against the same series of flights, using virtual balances and a preset loss limit.</p><aside>Probability · Virtual credits</aside></div></article>
+<article data-kind="lab"><div class="cover match"><img loading="lazy" src="portfolio/match.png" alt="Simulated fixtures and probability controls"></div><div class="desc"><h3>MatchLab</h3><p>Generate fictional football results from a Poisson model and compare single predictions with combined picks.</p><aside>Statistics · Virtual credits</aside></div></article>
+<article data-kind="lab"><div class="cover drop"><img loading="lazy" src="portfolio/drop.png" alt="Ball paths through a triangular peg board"></div><div class="desc"><h3>DropLab</h3><p>Watch a ball bounce left or right at each peg. Compare the outcomes of 1,000 simulated drops with the binomial distribution.</p><aside>Statistics · Virtual credits</aside></div></article>
+<article class="prototype" data-kind="lab"><div class="desc"><aside>JavaScript · Animation prototype</aside><h3>Three-reel simulator</h3><p>Three strips of symbols stop in sequence. Random stopping points, staggered delays and a small overshoot give each reel a sense of weight.</p></div></article>
 </div></section>
-<section id="about"><small>About me</small><h2>From checkout flows to game loops.</h2>
-<p>I’m Allan, a software engineer based in Nairobi. I work with Python and Java on the backend and TypeScript in the browser. In Godot, I get to turn details from Nairobi traffic into game mechanics.</p>
-<p>I like starting with a specific failure case. What if a payment request arrives twice? What if a matatu changes lanes just as the player swipes? Those questions shape the code I write and the tests I keep.</p></section>
+<section id="about"><small>About me</small><h2>Engineering in Nairobi.</h2>
+<p>I’m Eric Allan Maina, a full-stack engineer with over five years in telecommunications, media and business software. I like designing for the moment a user tries again, whether that means retrying a payment or replaying a level.</p>
+<div class="job"><h3>Technical focus</h3><div><b>Architecture</b><p>Messaging services, REST APIs, transactional workflows and third-party integrations.</p><b>Cloud and delivery</b><p>Docker, Kubernetes, AWS, Jenkins, CI/CD, Linux, load balancing and DNS.</p><b>Application development</b><p>Java, Spring Boot, Python, Django, Flask, React, Next.js, PostgreSQL, Oracle, MySQL and MongoDB.</p></div></div>
+<div class="job"><h3>Education</h3><div><b>BSc in Information Technology</b><p>Dedan Kimathi University of Technology</p><b>Selected Oracle certifications</b><p>Oracle AI Vector Search Professional (2025)<br>Oracle Cloud Infrastructure Generative AI Professional (2025)<br>Oracle Cloud Infrastructure Foundations Associate (2023)</p></div></div></section>
 </main>
-<footer><strong>Allan Maina</strong><a href="https://github.com/softMaina">GitHub ↗</a><a href="#home">Back to top ↑</a></footer>
+<footer><strong>Eric Allan Maina</strong><a href="https://github.com/softMaina">GitHub ↗</a><a href="#home">Back to top ↑</a></footer>
 <script>
+const filters = document.querySelectorAll('[data-filter]')
+for(const button of filters) button.addEventListener('click',()=>{
+  for(const item of filters) item.setAttribute('aria-pressed',String(item===button))
+  for(const card of document.querySelectorAll('[data-kind]')) card.hidden=button.dataset.filter!=='all' && card.dataset.kind!==button.dataset.filter
+})
 const clock = document.getElementById('clock')
 function tick(){clock.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit'}).format(new Date())+' EAT'}
 tick()
