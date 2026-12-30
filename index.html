@@ -16,7 +16,7 @@
 <main id="home">
 <section class="hero">
 <div><small>Backend &amp; cloud engineering</small><h1>Eric Allan<br>Maina<span>.</span></h1>
-<p>I build telecom messaging systems in Nairobi. I design Java and Python APIs, package services with Docker and deploy them to Kubernetes on AWS.</p>
+<p>I build telecom messaging systems in Nairobi. I design APIs in Java, PHP and Python, package services with Docker and deploy them to Kubernetes on AWS.</p>
 <div class="actions"><a class="cta" href="#work">See my work <b>↓</b></a><a href="#games">Browse games ↗</a></div></div>
 <figure>
 <svg viewBox="0 0 510 390" role="img" aria-label="Illustration of the Nairobi skyline at sunset">
@@ -38,14 +38,25 @@
 <figcaption>Nairobi, KE <time id="clock">UTC +03</time></figcaption>
 </figure></section>
 <section id="work" aria-label="Engineering experience">
-<div class="stats"><div><strong>5M+</strong>messages per day at Viusasa</div><div><strong>8+</strong>microservices deployed on AWS</div><div><strong>40%</strong>reduction in deployment time at Safaricom</div></div>
+<div class="stats"><div><strong>5M+</strong>messages processed daily at Viusasa</div><div><strong>8+</strong>microservices deployed on AWS</div><div><strong>40%</strong>reduction in deployment time at Safaricom</div></div>
 <small>Experience</small>
 <div class="job"><div><h3>Safaricom PLC</h3><aside>Jul 2024 – Present</aside></div><div><b>Full-Stack Engineer</b><p>I design Java and Spring Boot microservices for Safaricom’s messaging platforms. A key part of that work is deciding what an API can promise when it accepts a request and how the calling system learns whether delivery succeeded.</p>
 <p>I use Jenkins for continuous delivery, Docker to package services and Kubernetes to roll them out on AWS. Across 8+ microservices, I cut deployment time by 40%.</p>
 <p>I also connect Spring Boot APIs to React and TypeScript dashboards so product teams can manage telecom services. I secure those connections with SSL, VPNs and firewall rules.</p>
-<details><summary>How I’d handle a delayed payment receipt</summary><p>A customer pays, but the SMS gateway times out. I’d keep the payment result separate from the delivery status. The payment service would record the confirmed transaction and a receipt event together. A messaging worker could then retry the notification using the same receipt ID, without submitting another charge.</p><p>If the gateway accepted the SMS before timing out, a blind retry could send two receipts. I’d check the provider’s delivery record first or reuse an idempotency key where the gateway supports one.</p></details></div></div>
-<div class="job"><div><h3>Viusasa</h3><aside>Royal Media Services<br>Jan 2023 – Jul 2024</aside></div><div><b>Full-Stack Developer · Consultant</b><p>I used Flask and React to build a messaging platform that delivered over five million messages a day. I also integrated real-time content APIs into a Next.js streaming dashboard and helped shape the system architecture with the product team.</p></div></div>
-<div class="job"><div><h3>Opnet Ltd</h3><aside>Jan 2021 – Jan 2023</aside></div><div><b>Full-Stack Developer</b><p>I built a document management system with Django and React that improved workflow efficiency by 50%, and developed REST APIs for third-party integrations.</p></div></div>
+<details id="receipts"><summary>How I’d handle a delayed payment receipt</summary><p>A customer pays, but the SMS gateway times out. I’d keep the payment result separate from the delivery status. The payment service would record the confirmed transaction and a receipt event together. A messaging worker could then retry the notification using the same receipt ID, without submitting another charge.</p><p>If the gateway accepted the SMS before timing out, a blind retry could send two receipts. I’d check the provider’s delivery record first or reuse an idempotency key where the gateway supports one.</p></details></div></div>
+<div class="job"><div><h3>Viusasa</h3><aside>Royal Media Services<br>Jan 2023 – Jul 2024</aside></div><div><b>Full-Stack Developer · Consultant</b><p>I helped design and build a messaging platform that processed <b>over five million messages a day</b>. I developed the backend in PHP with Laravel, integrated content APIs into a Next.js streaming dashboard and deployed the application on AWS.</p>
+<p>At that volume, the daily average hides the hardest problem. A burst of messages can arrive just as a delivery provider slows down. The challenge is to keep accepting work without overwhelming the provider when it recovers.</p>
+<details id="messaging"><summary>How I’d scale delivery queues and handle failures</summary>
+<p><b>Separate intake from delivery.</b> At five million messages a day, average throughput is about 58 messages per second. I’d size the system against peak traffic and the time allowed to clear a backlog. A Laravel API would acknowledge each request after a durable queue accepts it. Delivery workers could then scale independently of the API.</p>
+<p><b>Scale against delay.</b> I’d track the age of the oldest waiting message alongside queue depth. If both rise while the provider is healthy, I’d add workers. If the provider is throttling requests, I’d cap the send rate and give time-sensitive messages a separate queue.</p>
+<p><b>Recover without duplicate sends.</b> I’d retry temporary failures with exponential backoff and jitter, reuse a stable message ID for providers that support deduplication, and move exhausted jobs to a dead-letter queue for investigation. After an ambiguous timeout, I’d check delivery status before replaying a job.</p></details></div></div>
+<div class="job"><div><h3>Opnet Ltd</h3><aside>Jan 2021 – Jan 2023</aside></div><div><b>Full-Stack Developer</b>
+<p>I built a document management system with Django and PostgreSQL that improved workflow efficiency by <b>50%</b>. Much of my work was in the database layer, where I mapped document workflows to relational data and wrote the queries used to find and retrieve records.</p>
+<p>I exposed those workflows through REST APIs so third-party applications could access document records without connecting directly to the database.</p>
+<details id="postgresql"><summary>How I’d tune a slow document search in PostgreSQL</summary>
+<p><b>Trace the request.</b> Suppose a team’s inbox slows down as documents accumulate. I’d inspect the SQL generated by Django and count the queries per page. If loading each document’s owner triggers another query, I’d fetch the owner in the same query with <code>select_related()</code>.</p>
+<p><b>Design the index around the query.</b> For an inbox filtered by team and status, newest first, I’d test a composite index on <code>(team_id, status, created_at DESC, id DESC)</code>. The ID breaks ties when two documents have the same timestamp.</p>
+<p><b>Verify the trade-off.</b> I’d compare query plans with <code>EXPLAIN (ANALYZE, BUFFERS)</code> on representative data, then measure page latency and write overhead. If the index speeds up reads but makes frequent status updates too costly, I’d revisit it.</p></details></div></div>
 </section>
 <section id="architecture"><small>System design · Personal project</small>
 <article><div class="copy"><h2>WerkParts</h2><p>What happens when two drivers want the last oil filter? WerkParts reserves stock for 15 minutes and uses idempotent checkout so a retry won’t create a second order.</p>
@@ -76,11 +87,20 @@
 </div></section>
 <section id="about"><small>About me</small><h2>Engineering in Nairobi.</h2>
 <p>I’m Eric Allan Maina, a full-stack engineer with over five years in telecommunications, media and business software. I like designing for the moment a user tries again, whether that means retrying a payment or replaying a level.</p>
-<div class="job"><h3>Technical focus</h3><div><b>Architecture</b><p>Messaging services, REST APIs, transactional workflows and third-party integrations.</p><b>Cloud and delivery</b><p>Docker, Kubernetes, AWS, Jenkins, CI/CD, Linux, load balancing and DNS.</p><b>Application development</b><p>Java, Spring Boot, Python, Django, Flask, React, Next.js, PostgreSQL, Oracle, MySQL and MongoDB.</p></div></div>
+<div class="job"><h3>Technical focus</h3><div><b>Architecture</b><p>Queue-based messaging, fault tolerance, REST APIs, transactional workflows and third-party integrations.</p><b>Cloud and delivery</b><p>Docker, Kubernetes, AWS, Jenkins, CI/CD, Linux, load balancing and DNS.</p><b>Application development</b><p>Java, Spring Boot, PHP, Laravel, Python, Django, Flask, React, Next.js and TypeScript.</p><b>Data</b><p>PostgreSQL, relational modeling, SQL, query plans, indexing, Oracle, MySQL and MongoDB.</p></div></div>
 <div class="job"><h3>Education</h3><div><b>BSc in Information Technology</b><p>Dedan Kimathi University of Technology</p><b>Selected Oracle certifications</b><p>Oracle AI Vector Search Professional (2025)<br>Oracle Cloud Infrastructure Generative AI Professional (2025)<br>Oracle Cloud Infrastructure Foundations Associate (2023)</p></div></div></section>
 </main>
 <footer><strong>Eric Allan Maina</strong><a href="https://github.com/softMaina">GitHub ↗</a><a href="#home">Back to top ↑</a></footer>
 <script>
+function openCaseStudy() {
+  const target = document.getElementById(location.hash.slice(1))
+  if (target instanceof HTMLDetailsElement) {
+    target.open = true
+    target.scrollIntoView()
+  }
+}
+window.addEventListener('hashchange', openCaseStudy)
+openCaseStudy()
 const filters = document.querySelectorAll('[data-filter]')
 for(const button of filters) button.addEventListener('click',()=>{
   for(const item of filters) item.setAttribute('aria-pressed',String(item===button))
